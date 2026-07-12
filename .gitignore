@@ -1,0 +1,63 @@
+# ==========================================
+# UNIVERSAL SYSTEM JUNK
+# ==========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon_
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.lnk
+
+# Linux
+.directory
+*~
+
+# ==========================================
+# PERSONAL EDITORS & IDEs
+# ==========================================
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+.history/
+*.code-workspace
+
+# IntelliJ / JetBrains / WebStorm / PyCharm
+.idea/
+*.iws
+*.iml
+
+# Vim / Emacs
+*~
+*.swp
+*.swo
+.\#*
+
+# ==========================================
+# SECURITY & CONFIGURATION (CRITICAL)
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+*.secret
+credentials.json
+
+# ==========================================
+# SYSTEM LOGS & DIAGNOSTICS
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+backend/node_modules
