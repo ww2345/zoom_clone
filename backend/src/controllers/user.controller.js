@@ -1,4 +1,4 @@
-import { User } from "../models/usermodel"
+import { User } from "../models/usermodel.js"
 import httpStatus from "http-status"
 import bcrypt , {hash} from "bcrypt"
 import crypto from "crypto"
@@ -23,19 +23,19 @@ const login = async (req , res)=>{
             user.token = token ; 
             await user.save(); 
 
-            res.send(httpStatus.OK ).json({token : token}); 
+            res.status(httpStatus.OK ).json({token : token}); 
         }
         
         
     }catch(e){
-        res.status(500).json({message : "Something went wrong "}); 
+        res.status(httpStatus.NOT_FOUND).json({message : `Something went wrong ${e}`}); 
     }
 }
 
 
 
 const register = async (req , res )=>{
-    const {username , email , password } = req.body;
+    const {name , username , email , password } = req.body;
 
     try{
         const existingUser = await User.findOne({username}); 
@@ -59,3 +59,5 @@ const register = async (req , res )=>{
         res.json ({message : `Something went Wrong ${e}`}); 
     }
 }
+
+export {login , register}; 
