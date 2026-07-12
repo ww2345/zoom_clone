@@ -1,6 +1,38 @@
 import { User } from "../models/usermodel"
 import httpStatus from "http-status"
 import bcrypt , {hash} from "bcrypt"
+import crypto from "crypto"
+
+
+const login = async (req , res)=>{
+    const {username , password } = req.body ; 
+    const user = await User.findOne({ username });
+
+    if (!username || !password){
+        return res.status(400).json({message : "Please enter username and password "}); 
+    }
+
+    try {
+        if(!user){
+            res.status(httpStatus.NOT_FOUND).json({message : "Username Not Found "}); 
+        }
+        
+        if (bcrypt.compare(password , user.password )){
+            let token = crypto.randomBytes(20).toString("hex"); 
+
+            user.token = token ; 
+            await user.save(); 
+
+            res.send(httpStatus.OK ).json({token : token}); 
+        }
+        
+        
+    }catch(e){
+        res.status(500).json({message : "Something went wrong "}); 
+    }
+}
+
+
 
 const register = async (req , res )=>{
     const {username , email , password } = req.body;
