@@ -18,6 +18,15 @@ export const connectToSocket = (server) => {
             connections[path].push(socket.id); 
             timeOnline[socket.id] = new Date(); 
 
+            for (let i = 0 ; i < connections[path].length ; i++){
+                io.to(connections[path][a]).emit("user-joined" , socket.id , connections[path]);  
+            }
+
+            if(messages[path] !== undefined){
+                io.to(socket.id).emit("chat-message" , messages[path][a]['data'] , messages[path][a]['sender'] , messages[path][a]['socket-id-sender']); 
+      
+            }
+
         }); 
 
         socket.on("signal" , (toId , message)=>{
