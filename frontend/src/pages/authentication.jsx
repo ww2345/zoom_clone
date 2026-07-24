@@ -56,68 +56,43 @@ const SignInContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-export default function Authentication(props) {
-  const [emailError, setEmailError] = React.useState(false);
-  const [emailErrorMessage, setEmailErrorMessage] = React.useState('');
-  const [passwordError, setPasswordError] = React.useState(false);
-  const [passwordErrorMessage, setPasswordErrorMessage] = React.useState('');
+export default function Authentication() {
+  
+  const [username , setUsername] = React.useState(); 
+  const [password , setPassword] = React.useState(); 
+  const [name , setName ] = React.useState(); 
+  const [error , setError] = React.useState(); 
+  const [message , setMessage ] = React.useState(); 
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  const [formState , setFormState ] = React.useState(0); 
+  const [open , setOpen ] = React.useState(false);
+  
+  
 
-    if (!validateInputs()) {
-      return;
-    }
-
-    const data = new FormData(event.currentTarget);
-    console.log({
-      email: data.get('email'),
-      password: data.get('password'),
-    });
-  };
-
-  const validateInputs = () => {
-    const email = document.getElementById('email');
-    const password = document.getElementById('password');
-
-    let isValid = true;
-
-    if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
-      setEmailError(true);
-      setEmailErrorMessage('Please enter a valid email address.');
-      isValid = false;
-    } else {
-      setEmailError(false);
-      setEmailErrorMessage('');
-    }
-
-    if (!password.value || password.value.length < 6) {
-      setPasswordError(true);
-      setPasswordErrorMessage('Password must be at least 6 characters long.');
-      isValid = false;
-    } else {
-      setPasswordError(false);
-      setPasswordErrorMessage('');
-    }
-
-    return isValid;
-  };
+  
 
   return (
     <>
       <CssBaseline enableColorScheme />
       <SignInContainer direction="column" sx={{ justifyContent: 'space-between' }}>
         <Card variant="outlined">
-          <Typography
+          {formState === 0 ? <Typography
             component="h1"
             variant="h4"
             sx={{ width: '100%', fontSize: 'clamp(2rem, 10vw, 2.15rem)' }}
           >
             Sign in
-          </Typography>
+          </Typography> : <Typography
+            component="h1"
+            variant="h4"
+            sx={{ width: '100%', fontSize: 'clamp(2rem, 10vw, 2.15rem)' }}
+          >
+            Sign up
+          </Typography>}
+          
           <Box
             component="form"
-            onSubmit={handleSubmit}
+           
             noValidate
             sx={{
               display: 'flex',
@@ -126,28 +101,47 @@ export default function Authentication(props) {
               gap: 2,
             }}
           >
-            <FormControl>
+            {formState === 1 ? <FormControl>
               <FormLabel htmlFor="email">Email</FormLabel>
               <TextField
-                error={emailError}
-                helperText={emailErrorMessage}
+                
                 id="email"
-                type="email"
+                type="text"
                 name="email"
-                placeholder="your@email.com"
-                autoComplete="email"
+                placeholder="Email"
+                
                 autoFocus
                 required
                 fullWidth
                 variant="outlined"
-                color={emailError ? 'error' : 'primary'}
+                
+              />
+            </FormControl> : <></> }
+            
+
+            <FormControl>
+              <FormLabel htmlFor="username">Username</FormLabel>
+              
+              <TextField
+                
+                id="username"
+                type="text"
+                name="username"
+                placeholder="Username"
+                onChange={(e)=>setName(e.target.value)}
+                
+                autoFocus
+                required
+                fullWidth
+                variant="outlined"
+                
               />
             </FormControl>
             <FormControl>
               <FormLabel htmlFor="password">Password</FormLabel>
               <TextField
-                error={passwordError}
-                helperText={passwordErrorMessage}
+               
+                
                 name="password"
                 placeholder="••••••"
                 type="password"
@@ -157,56 +151,62 @@ export default function Authentication(props) {
                 required
                 fullWidth
                 variant="outlined"
-                color={passwordError ? 'error' : 'primary'}
+                
               />
             </FormControl>
             <FormControlLabel
               control={<Checkbox value="remember" color="primary" />}
               label="Remember me"
             />
-            <Button
+            {formState === 0 ? <Button
               type="submit"
               fullWidth
               variant="contained"
+              onClick={()=>{
+                setFormState(0);
+              }}
             >
               Sign in
-            </Button>
-            <Link
-              component="button"
-              type="button"
-              variant="body2"
-              sx={{ alignSelf: 'center' }}
+            </Button> : <Button
+              type="submit"
+              fullWidth
+              variant="contained"
+              onClick={()=>{
+                setFormState(1);
+              }}
             >
-              Forgot your password?
-            </Link>
+              Sign up
+            </Button>}
+            
           </Box>
-          <Divider>or</Divider>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <Button
-              fullWidth
-              variant="outlined"
-              onClick={() => alert('Sign in with Google')}
-            >
-              Sign in with Google
-            </Button>
-            <Button
-              fullWidth
-              variant="outlined"
-              onClick={() => alert('Sign in with Facebook')}
-            >
-              Sign in with Facebook
-            </Button>
-            <Typography sx={{ textAlign: 'center' }}>
+          
+          
+          {formState === 0 ? <Typography sx={{ textAlign: 'center' }}>
               Don&apos;t have an account?{' '}
-              <Link
+              <button
                 href="/material-ui/getting-started/templates/sign-in/"
-                variant="body2"
+                style={{border : "none" , color : "blue" , backgroundColor : "white" , cursor : "pointer"}}
                 sx={{ alignSelf: 'center' }}
+                onClick={()=>{
+                  setFormState(1); 
+                }}
               >
                 Sign up
-              </Link>
-            </Typography>
-          </Box>
+              </button>
+            </Typography> : <Typography sx={{ textAlign: 'center' }}>
+              Already have an account?{' '}
+              <button
+                href="/material-ui/getting-started/templates/sign-in/"
+                style={{border : "none" , color : "blue" , backgroundColor : "white" , cursor : "pointer"}}
+                sx={{ alignSelf: 'center' }}
+                onClick={()=>{
+                  setFormState(0); 
+                }}
+              >
+                Sign in
+              </button>
+            </Typography>}
+            
         </Card>
       </SignInContainer>
     </>
