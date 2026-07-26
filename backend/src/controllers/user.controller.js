@@ -14,21 +14,21 @@ const login = async (req , res)=>{
 
     try {
         if(!user){
-            res.status(httpStatus.NOT_FOUND).json({message : "Username Not Found "}); 
+            return res.status(httpStatus.NOT_FOUND).json({message : "Username Not Found "}); 
         }
         
-        if (bcrypt.compare(password , user.password )){
-            let token = crypto.randomBytes(20).toString("hex"); 
-
-            user.token = token ; 
-            await user.save(); 
-
-            res.status(httpStatus.OK ).json({token : token}); 
+        const passwordMatches = await bcrypt.compare(password, user.password);
+        if (!passwordMatches) {
+            return res.status(httpStatus.UNAUTHORIZED).json({message : "Invalid username or password"}); 
         }
-        
-        
-    }catch(e){
-        res.status(httpStatus.NOT_FOUND).json({message : `Something went wrong ${e}`}); 
+
+        const token = crypto.randomBytes(20).toString("hex"); 
+        user.token = token; 
+        await user.save(); 
+
+        return res.status(httpStatus.OK).json({token}); 
+    } catch(e) {
+        return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({message : `Something went wrong ${e}`}); 
     }
 }
 
